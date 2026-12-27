@@ -47,11 +47,9 @@ AFLAGS_IMPLICIT_IT	:= $(call as-option,-Wa$(comma)-mimplicit-it=always)
 PF_CPPFLAGS_ARM		:= $(AFLAGS_IMPLICIT_IT) \
 			$(call cc-option, -mthumb -mthumb-interwork,\
 			$(call cc-option,-marm,)\
-			$(call cc-option,-mno-thumb-interwork,)\
 		)
 else ifneq ($(CONFIG_ARM64),y)
-PF_CPPFLAGS_ARM := $(call cc-option,-marm,) \
-		$(call cc-option,-mno-thumb-interwork,)
+PF_CPPFLAGS_ARM := $(call cc-option,-marm,)
 endif
 
 # Only test once
